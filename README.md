@@ -7,6 +7,8 @@ journal des mesures et petit graphique sur une page web servie par l'ESP32.
 
 - ESP32-DevKitC (ESP32-D0WD-V3, flash 4 Mo)
 - Capteur d'humidité capacitif v2.0 (HW-390) : GND, 3V3, GPIO34
+- Voyant Wi-Fi sur GPIO2 : clignote sans Wi-Fi, reste allumé quand le Wi-Fi est relié
+  (la DEL de GPIO2 est sur la copie de DevKitC utilisée ; la DevKitC officielle n'en a pas)
 
 ## Fonctionnement
 

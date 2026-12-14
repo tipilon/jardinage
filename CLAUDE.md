@@ -65,6 +65,22 @@ Fichiers dans `~/.platformio/packages/framework-arduinoespressif32/` :
   À 5 V, ça dépendrait du régulateur U2, non identifié.
 - **Hypothèse** : le module fonctionne à 3,3 V. Si la lecture ne change pas entre l'air et l'eau,
   lire l'inscription de U1 et U2 et vérifier leurs fiches techniques.
+- **Longueur du fil capteur–ESP32** (question de Marc, 13 déc.) : aucune limite publiée (capteur générique,
+  sans fiche officielle). Le fil ne porte que l'alimentation et une tension qui varie lentement ; la mesure
+  se fait sur la sonde. Chute de tension négligeable (en supposant ≤ 10 mA : 10 m de 24 AWG ≈ 8 mV,
+  constante, effacée par l'étalonnage). La vraie limite : les parasites. Estimation non testée : fils
+  ordinaires jusqu'à 2–3 m ; au-delà, câble Ethernet (signal torsadé avec un GND), ou ESP32 près du
+  capteur avec une rallonge USB. → Tester avec le câble final (stabilité des mV, air / eau) et refaire
+  l'étalonnage avec lui.
+
+## Voyant Wi-Fi (ajouté le 13 déc., demande de Marc)
+
+- DEL sur **GPIO2** : clignote (0,5 s allumée, 0,5 s éteinte) quand le Wi-Fi n'est pas relié, reste allumée
+  quand il l'est (`WiFi.status() == WL_CONNECTED`, mis à jour à chaque tour de `loop()`).
+- La DevKitC V4 officielle n'a qu'une « 5V Power On LED », aucune DEL programmable (guide Espressif,
+  « Functional Description », lien ci-dessus). La carte de Marc (une copie, avec CH340) en a une sur GPIO2,
+  allumée à l'état haut : vérifié le 13 déc. (bouton EN → clignote pendant la connexion, puis reste allumée).
+- Dans un boîtier, une DEL externe (avec une résistance d'environ 220 Ω) serait plus visible.
 
 ## Étalonnage (capteur à 3V3, GPIO34, moyenne de 16 lectures)
 

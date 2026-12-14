@@ -20,6 +20,7 @@
 
 const char *NOM_RESEAU = "jardin";      // page : http://jardin.local/ (mDNS)
 const uint8_t PIN_HUMIDITE = 34;
+const uint8_t PIN_DEL = 2;               // DEL : clignote sans Wi-Fi, allumée quand le Wi-Fi est relié
 const int NB_LECTURES = 16;              // moyenne pour lisser la mesure
 const uint32_t PERIODE_S = 5 * 60;       // une mesure aux 5 min
 const time_t HEURE_VALIDE = 1700000000;  // avant : horloge pas encore réglée par NTP
@@ -150,6 +151,7 @@ void enregistrerReglages() {
 
 void setup() {
   Serial.begin(115200);
+  pinMode(PIN_DEL, OUTPUT);
   if (!LittleFS.begin(true)) {  // true : formate la partition si elle est vide ou illisible
     Serial.println("ERREUR : LittleFS");
   }
@@ -170,6 +172,7 @@ void setup() {
 
 void loop() {
   serveur.handleClient();  // attend 1 ms quand il n'y a pas de client
+  digitalWrite(PIN_DEL, WiFi.status() == WL_CONNECTED || millis() / 500 % 2);  // sinon 0,5 s allumée, 0,5 s éteinte
 
   static bool reseauDemarre = false;
   if (!reseauDemarre && WiFi.status() == WL_CONNECTED) {
