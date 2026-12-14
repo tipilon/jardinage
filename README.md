@@ -20,7 +20,8 @@ journal des mesures et petit graphique sur une page web servie par l'ESP32.
 
 1. Copier `include/secrets.exemple.h` en `include/secrets.h` et y mettre le Wi-Fi et un nom de
    sujet ntfy aléatoire (il agit comme un mot de passe).
-2. `pio run -t upload`, puis `pio device monitor` : l'adresse de la page s'affiche.
+2. `pio run -t upload`. La page est à **http://jardin.local/** (ou à l'adresse IP affichée par
+   `pio device monitor` au démarrage).
 3. Dans l'appli ntfy du cellulaire, s'abonner au sujet (serveur ntfy.sh).
 
 État, sources et points à définir : voir CLAUDE.md.

@@ -129,7 +129,12 @@ Fichiers dans `~/.platformio/packages/framework-arduinoespressif32/` :
   (6 h si étroit), « Min. · max. » ou « Aucune mesure ce jour-là ». Même fonction `dessiner()` que
   la courbe 7 jours ; fichiers mensuels gardés en mémoire pendant la visite. Testé par captures
   (aujourd'hui, jour vide, 375 et 560 px). Page : 13,9 Ko ; programme : 77,5 % de app0.
-- Adresse de la page : affichée sur le port série au démarrage (« Wi-Fi connecte, page : http://… »).
+- Adresse de la page : **http://jardin.local/** (mDNS, `ESPmDNS`, service http/tcp/80, lancé à la
+  première connexion), ou l'adresse IP affichée sur le port série au démarrage. Même nom pour le DHCP
+  (`WiFi.setHostname()`, à appeler avant `WiFi.begin()` : le nom est appliqué par `WiFi.mode()`,
+  `WiFiGeneric.cpp`). Testé le 13 déc. depuis le PC Windows de Marc : curl HTTP 200 et ping OK par le
+  nom. iPhone : Bonjour = mDNS, à confirmer chez l'utilisatrice. Android : non vérifié.
+  Moulé fait pareil (`moule-esp32.local`, par ArduinoOTA).
 - Depuis l'étape 5 : l'étalonnage (`AIR_MV`, `EAU_MV`) est dans `main.cpp` et la page le lit par
   `GET /reglages` → `{"seuil","rappel_h","air_mv","eau_mv"}`. `POST /reglages` (formulaire
   `seuil` 1–99, `rappel_h` 0–168) → sauvegarde en NVS (`Preferences`, espace « jardin »), sinon 400.

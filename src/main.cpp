@@ -6,6 +6,7 @@
 // heure UTC en secondes (uint32) puis tension du capteur en mV (uint16), petit-boutiste.
 // On garde le mois courant et les 12 précédents.
 #include <Arduino.h>
+#include <ESPmDNS.h>
 #include <HTTPClient.h>
 #include <LittleFS.h>
 #include <Preferences.h>
@@ -17,6 +18,7 @@
 #include "page.h"
 #include "secrets.h"
 
+const char *NOM_RESEAU = "jardin";      // page : http://jardin.local/ (mDNS)
 const uint8_t PIN_HUMIDITE = 34;
 const int NB_LECTURES = 16;              // moyenne pour lisser la mesure
 const uint32_t PERIODE_S = 5 * 60;       // une mesure aux 5 min
@@ -157,6 +159,7 @@ void setup() {
   rappelH = prefs.getUShort("rappel_h", 24);
   Serial.printf("reglages : seuil %u %%, rappel %u h\n", seuil, rappelH);
   Serial.printf("Wi-Fi : connexion a %s...\n", WIFI_SSID);
+  WiFi.setHostname(NOM_RESEAU);          // avant WiFi.begin() : le nom est appliqué au démarrage du Wi-Fi
   WiFi.begin(WIFI_SSID, WIFI_PASSWORD);  // se reconnecte seul ensuite
 
   serveur.on("/", [] { serveur.send_P(200, "text/html; charset=utf-8", PAGE); });
@@ -170,9 +173,11 @@ void loop() {
 
   static bool reseauDemarre = false;
   if (!reseauDemarre && WiFi.status() == WL_CONNECTED) {
-    Serial.printf("Wi-Fi connecte, page : http://%s/\n", WiFi.localIP().toString().c_str());
+    Serial.printf("Wi-Fi connecte, page : http://%s.local/ ou http://%s/\n", NOM_RESEAU,
+                  WiFi.localIP().toString().c_str());
     configTime(0, 0, "pool.ntp.org");  // UTC ; l'heure locale est affichée par le navigateur
     serveur.begin();
+    if (MDNS.begin(NOM_RESEAU)) MDNS.addService("http", "tcp", 80);  // annonce le nom sur le réseau local
     reseauDemarre = true;
   }
 
